@@ -4,6 +4,13 @@ An event-driven backtester, live data collector and paper trader for binary pred
 
 Results come from live Kalshi recordings of 18 games (football and US sports) between 16 and 23 November 2026, and from a simulator used to measure how much each backtest assumption is worth. The code to collect real Kalshi data, backtest it with one command and paper trade on it is included.
 
+## Key findings
+
+* A slow, back-of-queue market maker loses about 0.5 to 2 cents per contract in these markets. Fees are about a third of that; the rest is adverse selection. No variant made money on held-out games.
+* Most of the real-data loss came in the minute around goals and other price jumps. A jump guard that pulls quotes when the touch collapses cut the loss by two-thirds, but only by trading a quarter as much.
+* Top-of-book imbalance predicts 10-second moves out of sample (65% of non-zero moves called correctly), but the effect is about 0.05 cents, a tenth of the smallest half-spread. Lasso kept only imbalance at 10 s and nothing at 60 s.
+* In simulation, assuming front-of-queue fills turns a losing market maker into a winning one. The queue assumption is worth more than any strategy setting.
+
 ## Assumptions
 
 The main modelling choices, roughly in order of importance. Each one is a reasonable default, not the only option.
